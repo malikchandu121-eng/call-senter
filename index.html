@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call Center Pro | Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <!-- Dynamic Backgrounds -->
+    <div class="bg-image-overlay" id="main-bg"></div>
+    <div class="bg-blur-layer"></div>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-decoration-1"></div>
+    <div class="bg-decoration bg-decoration-2"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="phone-call" class="logo-icon"></i>
+                    <span>CallCenter<span class="pro">Pro</span></span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="leads">
+                    <i data-lucide="users"></i>
+                    <span>Lead Lists</span>
+                </a>
+                <a href="#" class="nav-item" data-view="logs">
+                    <i data-lucide="history"></i>
+                    <span>Call Logs</span>
+                </a>
+                <a href="#" class="nav-item" data-view="recordings">
+                    <i data-lucide="mic"></i>
+                    <span>Recording Vault</span>
+                </a>
+                <a href="#" class="nav-item" data-view="performance">
+                    <i data-lucide="trending-up"></i>
+                    <span>Performance</span>
+                </a>
+                <a href="#" class="nav-item" data-view="dialer">
+                    <i data-lucide="phone-forwarded"></i>
+                    <span>Auto Dialer</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=150&h=150"
+                        alt="User">
+                    <div class="user-info">
+                        <span class="user-name">Anas Traders</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="header-left">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p class="subtitle">Welcome back, Anas. Monitoring performance in real-time.</p>
+                </div>
+                <div class="header-right">
+                    <button id="theme-toggle" class="theme-toggle" title="Toggle Dark/Light Mode">
+                        <i data-lucide="moon" id="theme-icon"></i>
+                    </button>
+                    <div class="search-bar">
+                        <i data-lucide="search"></i>
+                        <input type="text" id="smart-search" placeholder="Smart Search (Number, Agent)...">
+                    </div>
+                    <button class="btn btn-primary" id="sim-call">
+                        <i data-lucide="phone-incoming"></i>
+                        <span>Simulate Call</span>
+                    </button>
+                    <div class="notifications">
+                        <i data-lucide="bell"></i>
+                        <span class="badge" id="notif-count">3</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h2>Optimize Your Workflow</h2>
+                        <p>Call Center Pro help you manage leads, track performance, and boost productivity with
+                            AI-driven insights.</p>
+                        <div class="hero-stats">
+                            <div class="mini-stat">
+                                <span class="mini-label">Success Rate</span>
+                                <span class="mini-value">94.2%</span>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="mini-label">Response Time</span>
+                                <span class="mini-value">1.2s</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1549923746-c502d488b3ea?auto=format&fit=crop&q=80&w=2670"
+                            alt="Call Center Agent">
+                    </div>
+                </div>
+
+                <!-- Live Monitoring Cards -->
+                <div class="stats-grid live-monitoring">
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i data-lucide="user-check"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Agents Online</span>
+                            <span class="stat-value" id="agents-online">12 / 15</span>
+                            <span class="stat-trend positive">Live Now</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon calls pulse">
+                            <i data-lucide="phone-incoming"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Active Calls</span>
+                            <span class="stat-value" id="active-calls">8</span>
+                            <span class="stat-trend positive">Monitoring Active</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i data-lucide="list-ordered"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Calls in Queue</span>
+                            <span class="stat-value" id="queue-count">3</span>
+                            <span class="stat-trend warning">Avg Wait: 45s</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon success">
+                            <i data-lucide="target"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Daily Target</span>
+                            <span class="stat-value" id="target-pct">82%</span>
+                            <div class="progress-bar" style="width: 100px; margin-top: 5px;">
+                                <div class="progress-fill" id="target-fill" style="width: 82%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="dashboard-grid">
+                    <!-- Chart Section -->
+                    <div class="grid-item chart-container">
+                        <div class="card-header">
+                            <h3>Performance Analytics</h3>
+                            <div class="card-actions">
+                                <button class="btn btn-outline btn-sm" onclick="exportData('PDF')">Export PDF</button>
+                                <button class="btn btn-outline btn-sm" onclick="exportData('Excel')">Export
+                                    Excel</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="callVolumeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="grid-item leaderboard-container">
+                        <div class="card-header">
+                            <h3>Top Performers</h3>
+                        </div>
+                        <div class="leaderboard-list" id="leaderboard">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Call Logs Section -->
+                    <div class="grid-item logs-container">
+                        <div class="card-header">
+                            <h3>Real-time Call Logs</h3>
+                            <div class="card-actions">
+                                <div class="search-bar" style="width: 200px; height: 35px;">
+                                    <i data-lucide="filter" style="width: 14px;"></i>
+                                    <input type="text" placeholder="Filter agents..." id="table-filter"
+                                        style="padding: 6px 12px 6px 32px; font-size: 0.8rem;">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Agent</th>
+                                        <th>Customer</th>
+                                        <th>Duration</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="call-logs-body">
+                                    <!-- Rows will be injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Disposition Modal -->
+    <div class="modal-overlay" id="disposition-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Call Disposition</h3>
+                <i data-lucide="x" class="close-modal" style="cursor: pointer;"></i>
+            </div>
+            <p style="margin-bottom: 20px; color: var(--text-muted); font-size: 0.9rem;">Please select the outcome of
+                the call for customer <strong id="disp-customer"></strong>.</p>
+            <div class="disposition-grid">
+                <button class="disposition-btn" onclick="submitDisposition('Interested')">Interested</button>
+                <button class="disposition-btn" onclick="submitDisposition('Busy')">Busy</button>
+                <button class="disposition-btn" onclick="submitDisposition('Not Interested')">Not Interested</button>
+                <button class="disposition-btn" onclick="submitDisposition('Wrong Number')">Wrong Number</button>
+                <button class="disposition-btn" onclick="submitDisposition('Follow Up')">Follow Up</button>
+                <button class="disposition-btn" onclick="submitDisposition('Language Barrier')">Language
+                    Barrier</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player Toast -->
+    <div id="recording-player" class="audio-player-toast hidden">
+        <div class="player-content">
+            <i data-lucide="play-circle" class="play-preview"></i>
+            <div class="player-info">
+                <span class="player-title">Call_Recording_AD82.mp3</span>
+                <span class="player-duration">0:00 / 2:45</span>
+            </div>
+            <div class="player-controls">
+                <i data-lucide="mic" class="barge-icon" title="Barge In (Listen)"
+                    style="margin-right: 10px; color: var(--warning); display: none;"></i>
+                <i data-lucide="skip-back"></i>
+                <i data-lucide="play" class="main-play"></i>
+                <i data-lucide="skip-forward"></i>
+            </div>
+            <i data-lucide="x" class="close-player"></i>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
